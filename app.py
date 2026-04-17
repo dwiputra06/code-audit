@@ -1,25 +1,46 @@
-d = []
-u = []
+STATUS_TERSEDIA = "tersedia"
+STATUS_DIPINJAM = "dipinjam"
 
-def t(a,b):
-    d.append([a,b,"ada"])
+class Buku:
+    def __init__(self, judul, penulis):
+        self.judul = judul
+        self.penulis = penulis
+        self.status = STATUS_TERSEDIA
 
-def t2(x,y):
-    u.append([x,y])
+class Anggota:
+    def __init__(self, nama, nim):
+        self.nama = nama
+        self.nim = nim
 
-def p(n,j):
-    for i in u:
-        if i[1]==n:
-            for k in d:
-                if k[0]==j:
-                    if k[2]=="ada":
-                        k[2]="pinjam"
-                        print("berhasil")
-                    else:
-                        print("tidak bisa")
-                else:
-                    print("buku tidak ada")
+class Perpustakaan:
+    def __init__(self):
+        self.daftar_buku = []
+        self.daftar_anggota = []
 
-def tampil():
-    print(d)
-    print(u)
+    def tambah_buku(self, judul, penulis):
+        buku = Buku(judul, penulis)
+        self.daftar_buku.append(buku)
+
+    def tambah_anggota(self, nama, nim):
+        anggota = Anggota(nama, nim)
+        self.daftar_anggota.append(anggota)
+
+    def cari_buku(self, judul):
+        for buku in self.daftar_buku:
+            if buku.judul == judul:
+                return buku
+        return None
+
+    def pinjam_buku(self, nim, judul):
+        buku = self.cari_buku(judul)
+
+        if buku is None:
+            print("Buku tidak ditemukan")
+            return
+
+        if buku.status == STATUS_DIPINJAM:
+            print("Buku sudah dipinjam")
+            return
+
+        buku.status = STATUS_DIPINJAM
+        print("Berhasil meminjam buku")
